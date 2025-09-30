@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no" name="viewport"/>
+<title>🎮 SPIN & WIN RF | TON App</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://ad.gigapub.tech/script?id=1298"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+    --primary: #007bff;
+    --secondary: #6f42c1;
+    --accent: #00ff88;
+    --gold: #ffd700;
+    --silver: #c0c0c0;
+    --bronze: #cd7f32;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+    color: white;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 400px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #000428 0%, #004e92 100%);
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, rgba(0, 123, 255, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+/* Loading Screen */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+}
+
+.loading-logo {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(45deg, #007bff, #6f42c1);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+    animation: pulse 2s infinite;
+    box-shadow: 0 0 30px rgba(0, 123, 255, 0.5);
+}
+
+.loading-logo i {
+    font-size: 50px;
+    color: white;
+}
+
+.loading-text {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    background: linear-gradient(45deg, var(--accent), var(--primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.loading-bar {
+    width: 200px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.loading-progress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--primary));
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, rgba(0, 123, 255, 0.9) 0%, rgba(111, 66, 193, 0.9) 100%);
+    padding: 20px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    backdrop-filter: blur(10px);
+    border-bottom-left-radius: 25px;
+    border-bottom-right-radius: 25px;
+    box-shadow: 0 8px 32px rgba(0, 123, 255, 0.3);
+    position: relative;
+    z-index: 10;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.user-info .name {
+    font-weight: bold;
+    font-size: 18px;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.user-info .balance {
+    font-size: 16px;
+    color: var(--accent);
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.balance-coin {
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(45deg, #ffd700, #ff6b00);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Language Selector */
+.language-selector {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+}
+
+.language-button {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.language-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 10px;
+    padding: 10px;
+    margin-top: 5px;
+    display: none;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.language-dropdown.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.language-option {
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.language-option:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* 3D Spin Wheel */
+.spin-section {
+    padding: 25px 20px;
+    text-align: center;
+    position: relative;
+}
+
+.section-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 25px;
+    background: linear-gradient(45deg, var(--accent), var(--primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+}
+
+.wheel-3d-container {
+    position: relative;
+    width: 320px;
+    height: 320px;
+    margin: 0 auto 30px;
+    perspective: 1000px;
+}
+
+.wheel-3d {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 3s cubic-bezier(0.1, 0.8, 0.2, 1);
+}
+
+.wheel-segment {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    clip-path: polygon(50% 50%, 50% 0%, 100% 0%, 100% 100%, 50% 100%);
+    transform-origin: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backface-visibility: visible;
+}
+
+.wheel-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, #ff6b00, #ff0000);
+    border-radius: 50%;
+    z-index: 20;
+    box-shadow: 0 0 30px rgba(255, 107, 0, 0.8);
+    border: 4px solid gold;
+}
+
+.spin-button-3d {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(45deg, #ff0000, #ff6b00);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    z-index: 30;
+    box-shadow: 0 8px 25px rgba(255, 107, 0, 0.6);
+    transition: all 0.3s ease;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.spin-button-3d:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+    box-shadow: 0 12px 35px rgba(255, 107, 0, 0.8);
+}
+
+.spin-button-3d:disabled {
+    background: #666;
+    transform: translate(-50%, -50%) scale(0.95);
+    cursor: not-allowed;
+}
+
+.wheel-stand {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(45deg, #333, #666);
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.wheel-stand::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 20px;
+    background: linear-gradient(45deg, #555, #888);
+    border-radius: 10px;
+}
+
+/* Monster Battle Section */
+.monster-battle-section {
+    padding: 20px;
+    text-align: center;
+}
+
+.monster-container {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    margin: 0 auto 20px;
+    perspective: 1000px;
+}
+
+.monster-3d {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s ease;
+}
+
+.monster {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    backface-visibility: hidden;
+}
+
+.monster-image {
+    width: 180px;
+    height: 180px;
+    background: linear-gradient(135deg, #ff6b6b, #ff0000);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    box-shadow: 0 10px 30px rgba(255, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+.monster-image::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+    animation: shine 3s infinite linear;
+}
+
+.monster-level {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.monster-hp {
+    width: 200px;
+    height: 10px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 5px;
+    margin: 10px 0;
+    overflow: hidden;
+}
+
+.monster-hp-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #00ff88, #00cc66);
+    border-radius: 5px;
+    transition: width 0.3s ease;
+}
+
+.monster-info {
+    margin-top: 10px;
+}
+
+.monster-name {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.monster-reward {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.attack-button {
+    background: linear-gradient(135deg, #ff0000, #ff6b00);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 25px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    box-shadow: 0 6px 20px rgba(255, 0, 0, 0.4);
+    transition: all 0.3s ease;
+}
+
+.attack-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(255, 0, 0, 0.6);
+}
+
+.attack-button:disabled {
+    background: #666;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Cards */
+.card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+    margin: 20px 15px;
+    padding: 25px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.card h3 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: white;
+    text-align: center;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+/* Buttons */
+.ad-button {
+    width: 100%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 18px;
+    border: none;
+    border-radius: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 12px 0;
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.ad-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.ad-button:hover::before {
+    left: 100%;
+}
+
+.ad-button:disabled {
+    background: #666;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Leaderboard */
+.leaderboard-section {
+    padding: 20px;
+}
+
+.leaderboard-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.leaderboard-title {
+    font-size: 28px;
+    font-weight: bold;
+    background: linear-gradient(45deg, var(--gold), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+}
+
+.prize-pool {
+    font-size: 18px;
+    color: var(--accent);
+    margin-bottom: 15px;
+}
+
+.countdown-timer {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ff6b6b;
+    background: rgba(255, 107, 107, 0.1);
+    padding: 10px 20px;
+    border-radius: 25px;
+    display: inline-block;
+    margin-bottom: 20px;
+    border: 2px solid #ff6b6b;
+}
+
+.leaderboard-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.leaderboard-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    margin: 10px 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.3s ease;
+}
+
+.leaderboard-item:hover {
+    transform: translateX(5px);
+    border-color: var(--accent);
+}
+
+.leaderboard-item.you {
+    background: linear-gradient(135deg, rgba(0, 123, 255, 0.2) 0%, rgba(111, 66, 193, 0.2) 100%);
+    border-color: var(--primary);
+}
+
+.rank {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-right: 15px;
+    font-size: 16px;
+}
+
+.rank-1 { background: linear-gradient(45deg, var(--gold), #ffa500); color: #000; }
+.rank-2 { background: linear-gradient(45deg, var(--silver), #c0c0c0); color: #000; }
+.rank-3 { background: linear-gradient(45deg, var(--bronze), #cd7f32); color: #000; }
+.rank-other { background: rgba(255,255,255,0.2); color: white; }
+
+.player-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.player-name {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.player-stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #ccc;
+}
+
+.player-rf {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+/* Navigation */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, rgba(0, 123, 255, 0.95) 0%, rgba(111, 66, 193, 0.95) 100%);
+    display: flex;
+    justify-content: space-around;
+    padding: 15px 0;
+    backdrop-filter: blur(10px);
+    border-top-left-radius: 25px;
+    border-top-right-radius: 25px;
+    max-width: 400px;
+    margin: 0 auto;
+    z-index: 100;
+    box-shadow: 0 -8px 32px rgba(0, 123, 255, 0.3);
+}
+
+.nav-item {
+    color: white;
+    font-size: 12px;
+    text-align: center;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.nav-item i {
+    font-size: 20px;
+}
+
+.nav-item.active {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-5px);
+}
+
+/* Pages */
+.page {
+    display: none;
+    padding-bottom: 80px;
+    animation: fadeIn 0.5s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes shine {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Tasks */
+.task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px;
+    margin: 15px 0;
+    background: rgba(255,255,255,0.08);
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.3s ease;
+}
+
+.task:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.task-info {
+    flex: 1;
+}
+
+.task-reward {
+    color: var(--accent);
+    font-weight: bold;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.task-button {
+    background: linear-gradient(135deg, var(--accent), #00cc66);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.task-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(0, 255, 136, 0.4);
+}
+
+/* Ad Container */
+.ad-container {
+    display: none;
+    text-align: center;
+    padding: 25px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    margin: 20px 0;
+    border: 2px dashed var(--accent);
+}
+
+.ad-container.active {
+    display: block;
+    animation: pulse 2s infinite;
+}
+
+/* Results */
+.result-message {
+    text-align: center;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 18px;
+    animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.result-success {
+    background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(0, 123, 255, 0.2));
+    color: var(--accent);
+    border: 2px solid var(--accent);
+}
+
+.result-error {
+    background: linear-gradient(135deg, rgba(255, 107, 107, 0.2), rgba(220, 53, 69, 0.2));
+    color: #ff6b6b;
+    border: 2px solid #ff6b6b;
+}
+
+/* Withdraw Section */
+.withdraw-input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    border: 2px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.1);
+    color: white;
+    margin-bottom: 15px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.withdraw-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: rgba(255,255,255,0.15);
+}
+
+.withdraw-input::placeholder {
+    color: #ccc;
+}
+
+/* Progress */
+.progress-text {
+    text-align: center;
+    margin: 15px 0;
+    font-size: 16px;
+    color: var(--accent);
+    font-weight: bold;
+}
+
+/* Floating Particles */
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: float 6s infinite linear;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+
+/* Referral Section */
+.referral-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.referral-link {
+    display: flex;
+    background: rgba(255,255,255,0.1);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.referral-link input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 15px;
+    color: white;
+    font-size: 14px;
+}
+
+.copy-button {
+    background: linear-gradient(135deg, var(--accent), #00cc66);
+    color: white;
+    border: none;
+    padding: 0 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.copy-button:hover {
+    background: linear-gradient(135deg, #00cc66, var(--accent));
+}
+
+/* Monster Animations */
+@keyframes monsterHit {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+@keyframes monsterDefeat {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.7; }
+    100% { transform: scale(0); opacity: 0; }
+}
+
+@keyframes monsterSpawn {
+    0% { transform: scale(0); opacity: 0; }
+    70% { transform: scale(1.1); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.monster-hit {
+    animation: monsterHit 0.3s ease;
+}
+
+.monster-defeat {
+    animation: monsterDefeat 0.5s ease forwards;
+}
+
+.monster-spawn {
+    animation: monsterSpawn 0.5s ease;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .wheel-3d-container {
+        width: 280px;
+        height: 280px;
+    }
+    
+    .monster-container {
+        width: 250px;
+        height: 250px;
+    }
+    
+    .monster-image {
+        width: 160px;
+        height: 160px;
+    }
+    
+    .card {
+        margin: 15px 10px;
+        padding: 20px;
+    }
+    
+    .section-title {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+<body>
+<!-- Loading Screen -->
+<div class="loading-screen" id="loadingScreen">
+    <div class="loading-logo">
+        <i class="fas fa-gamepad"></i>
+    </div>
+    <div class="loading-text">SPIN & WIN RF</div>
+    <div class="loading-bar">
+        <div class="loading-progress" id="loadingProgress"></div>
+    </div>
+</div>
+
+<div class="container" id="mainApp" style="display: none;">
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <button class="language-button" onclick="toggleLanguageDropdown()">
+            <i class="fas fa-globe"></i> <span id="currentLanguage">العربية</span>
+        </button>
+        <div class="language-dropdown" id="languageDropdown">
+            <div class="language-option" onclick="changeLanguage('ar')">العربية</div>
+            <div class="language-option" onclick="changeLanguage('en')">English</div>
+            <div class="language-option" onclick="changeLanguage('ru')">Русский</div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="user-info">
+            <div class="name" id="username">👤 اللاعب</div>
+            <div class="balance">
+                <span class="balance-coin">RF</span>
+                <span id="balance">0</span>
+            </div>
+        </div>
+        <div style="font-size:24px; color:white;">⚡</div>
+    </div>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <!-- 3D Spin Wheel -->
+        <div class="spin-section">
+            <h2 class="section-title" data-i18n="spinAndWin">🎡 دوّر واربح RF</h2>
+            
+            <div class="wheel-3d-container">
+                <div class="wheel-3d" id="wheel3d">
+                    <!-- Segments will be generated by JavaScript -->
+                </div>
+                <div class="wheel-center"></div>
+                <button class="spin-button-3d" id="spinButton3d" onclick="start3dSpin()">
+                    <i class="fas fa-play"></i>
+                </button>
+                <div class="wheel-stand"></div>
+            </div>
+
+            <div class="progress-text" id="spinProgress" data-i18n="freeSpins">الدورات المجانية: 3/3</div>
+            <div class="progress-text" id="tonProgress" data-i18n="tonProgress">فرصة ربح 0.01 TON بعد: 100 دورة</div>
+
+            <button class="ad-button" onclick="watchAdForSpin()" data-i18n="watchAdForSpin">
+                <i class="fas fa-tv"></i> شاهد إعلان لدورة إضافية
+            </button>
+        </div>
+
+        <!-- Monster Battle Section -->
+        <div class="card">
+            <h3 data-i18n="monsterBattle">👹 معركة الوحوش</h3>
+            
+            <div class="monster-battle-section">
+                <div class="monster-container">
+                    <div class="monster-3d" id="monster3d">
+                        <div class="monster" id="currentMonster">
+                            <div class="monster-image" id="monsterImage">
+                                <div class="monster-level" id="monsterLevel">المستوى 1</div>
+                                <i class="fas fa-dragon" style="font-size: 80px; color: #ff6b6b;"></i>
+                            </div>
+                            <div class="monster-hp">
+                                <div class="monster-hp-bar" id="monsterHpBar" style="width: 100%;"></div>
+                            </div>
+                            <div class="monster-info">
+                                <div class="monster-name" id="monsterName">الوحش الأحمر</div>
+                                <div class="monster-reward" id="monsterReward">المكافأة: 100 RF</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="attack-button" id="attackButton" onclick="attackMonster()" data-i18n="attack">
+                    ⚔️ هجوم
+                </button>
+                
+                <div class="progress-text" id="monsterProgress" data-i18n="monsterProgress">الوحش الحالي: 1/100</div>
+            </div>
+        </div>
+
+        <!-- Daily Tasks -->
+        <div class="card">
+            <h3 data-i18n="dailyTasks">🎯 المهام اليومية</h3>
+            
+            <div class="task">
+                <div class="task-info">
+                    <span data-i18n="watchVideoAd">شاهد إعلان فيديو</span><br>
+                    <span class="task-reward">
+                        <span class="balance-coin">RF</span>
+                        <span data-i18n="reward">المكافأة</span>: 50
+                    </span>
+                </div>
+                <button class="task-button" onclick="watchAdTask()" data-i18n="watch">شاهد</button>
+            </div>
+
+            <div class="task">
+                <div class="task-info">
+                    <span data-i18n="inviteFriends">ادعو أصدقاء</span><br>
+                    <span class="task-reward">
+                        <span class="balance-coin">RF</span>
+                        <span data-i18n="reward">المكافأة</span>: 500
+                    </span>
+                </div>
+                <button class="task-button" onclick="inviteFriend()" data-i18n="invite">ادعو</button>
+            </div>
+
+            <div class="ad-container" id="adContainer">
+                <p><i class="fas fa-sync fa-spin"></i> <span data-i18n="loadingAd">جاري تشغيل الإعلان...</span></p>
+                <p data-i18n="pleaseWait">يرجى الانتظار حتى الانتهاء</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard Page -->
+    <div id="leaderboard" class="page">
+        <div class="leaderboard-section">
+            <div class="leaderboard-header">
+                <h2 class="leaderboard-title" data-i18n="leaderboard">🏆 لوحة المتصدرين</h2>
+                <div class="prize-pool">
+                    <i class="fas fa-trophy"></i> <span data-i18n="prizePool">جائزة المجموعة</span>: $50
+                </div>
+                <div class="countdown-timer" id="countdownTimer">
+                    <i class="fas fa-clock"></i> <span data-i18n="endsIn">ينتهي خلال</span>: 14 يوم 00:00:00
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 data-i18n="topPlayers">👑 أفضل 30 لاعب</h3>
+                <div class="leaderboard-list" id="leaderboardList">
+                    <!-- Leaderboard items will be generated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Earn Page -->
+    <div id="earn" class="page">
+        <div class="card">
+            <h3 data-i18n="earnMoreRF">💰 اربح المزيد من RF</h3>
+            
+            <div class="task">
+                <div class="task-info">
+                    <span data-i18n="inviteFriends">ادعو أصدقاء</span><br>
+                    <span class="task-reward">
+                        <span class="balance-coin">RF</span>
+                        <span data-i18n="reward">المكافأة</span>: 500 <span data-i18n="perFriend">لكل صديق</span>
+                    </span>
+                </div>
+                <button class="task-button" onclick="inviteFriend()" data-i18n="invite">ادعو</button>
+            </div>
+
+            <div class="referral-section">
+                <div class="referral-link">
+                    <input type="text" id="referralLinkInput" readonly value="جاري تحميل رابط الدعوة...">
+                    <button class="copy-button" onclick="copyReferralLink()" data-i18n="copy">نسخ</button>
+                </div>
+                <div class="progress-text" data-i18n="referralHint">شارك رابط الدعوة مع أصدقائك واحصل على 500 RF لكل صديق ينضم!</div>
+            </div>
+
+            <button class="ad-button" onclick="watchAdForBonus()" data-i18n="watchAdForBonus">
+                <i class="fas fa-gift"></i> شاهد إعلان لمضاعفة المكافأة
+            </button>
+
+            <div id="earnAdContainer" class="ad-container">
+                <p><i class="fas fa-sync fa-spin"></i> <span data-i18n="loadingAd">جاري تشغيل الإعلان...</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Withdraw Page -->
+    <div id="withdraw" class="page">
+        <div class="card">
+            <h3 data-i18n="withdrawRF">💳 سحب RF</h3>
+            
+            <input type="text" class="withdraw-input" id="walletAddress" data-i18n-placeholder="tonWalletPlaceholder" placeholder="عنوان محفظة TON الخاصة بك">
+            <input type="number" class="withdraw-input" id="withdrawAmount" data-i18n-placeholder="withdrawAmountPlaceholder" placeholder="المبلغ (الحد الأدنى 0.05 TON)">
+            
+            <button class="ad-button" onclick="processWithdraw()" data-i18n="requestWithdraw">
+                <i class="fas fa-rocket"></i> طلب السحب
+            </button>
+
+            <div class="progress-text" id="withdrawInfo" data-i18n="minWithdraw">
+                الحد الأدنى للسحب: 0.05 TON
+            </div>
+            <div class="progress-text" style="color: #ff6b6b; font-size: 14px;" data-i18n="rfNotice">
+                ملاحظة: عملة RF غير مدرجة حالياً. قم بتجميعها وشارك في المسابقة وانتظر الإعلان الرسمي. شكراً لكم!
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Page -->
+    <div id="profile" class="page">
+        <div class="card">
+            <h3 data-i18n="profile">👤 الملف الشخصي</h3>
+            <div style="display: grid; gap: 15px; margin-top: 20px;">
+                <div class="task">
+                    <span data-i18n="name">الاسم:</span>
+                    <span id="profileName">اللاعب</span>
+                </div>
+                <div class="task">
+                    <span data-i18n="id">المعرف:</span>
+                    <span id="profileId">-</span>
+                </div>
+                <div class="task">
+                    <span data-i18n="totalEarned">المجموع المكتسب:</span>
+                    <span id="totalEarned">0 RF</span>
+                </div>
+                <div class="task">
+                    <span data-i18n="totalWithdrawn">المسحوب:</span>
+                    <span id="totalWithdrawn">0 RF</span>
+                </div>
+                <div class="task">
+                    <span data-i18n="currentRank">المركز الحالي:</span>
+                    <span id="currentRank">-</span>
+                </div>
+                <div class="task">
+                    <span data-i18n="referralCount">عدد الدعوات:</span>
+                    <span id="referralCount">0</span>
+                </div>
+                <div class="task">
+                    <span data-i18n="pendingRewards">المكافآت المعلقة:</span>
+                    <span id="pendingRewards">0 RF</span>
+                </div>
+                <div class="task">
+                    <span data-i18n="totalSpins">إجمالي الدورات:</span>
+                    <span id="totalSpins">0</span>
+                </div>
+                <div class="task">
+                    <span data-i18n="monstersDefeated">الوحوش المهزومة:</span>
+                    <span id="monstersDefeated">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="showPage('home', this)">
+            <i class="fas fa-home"></i>
+            <span data-i18n="home">الرئيسية</span>
+        </div>
+        <div class="nav-item" onclick="showPage('leaderboard', this)">
+            <i class="fas fa-trophy"></i>
+            <span data-i18n="leaderboard">المتصدرون</span>
+        </div>
+        <div class="nav-item" onclick="showPage('earn', this)">
+            <i class="fas fa-coins"></i>
+            <span data-i18n="earnings">ارباح</span>
+        </div>
+        <div class="nav-item" onclick="showPage('withdraw', this)">
+            <i class="fas fa-wallet"></i>
+            <span data-i18n="withdraw">سحب</span>
+        </div>
+        <div class="nav-item" onclick="showPage('profile', this)">
+            <i class="fas fa-user"></i>
+            <span data-i18n="myProfile">ملفي</span>
+        </div>
+    </div>
+</div>
+
+<script>
+// إنشاء الجسيمات العائمة
+function createParticles() {
+    const particlesContainer = document.getElementById('particles');
+    for (let i = 0; i < 50; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + 'vw';
+        particle.style.animationDelay = Math.random() * 6 + 's';
+        particle.style.animationDuration = (3 + Math.random() * 4) + 's';
+        particlesContainer.appendChild(particle);
+    }
+}
+
+// Telegram WebApp
+let tg = window.Telegram.WebApp;
+tg.expand();
+
+// بيانات المستخدم
+let userData = {
+    balance: parseInt(localStorage.getItem("balance")) || 0,
+    spins: parseInt(localStorage.getItem("spins")) || 3,
+    totalEarned: parseInt(localStorage.getItem("totalEarned")) || 0,
+    totalWithdrawn: parseInt(localStorage.getItem("totalWithdrawn")) || 0,
+    userId: null,
+    referralCount: parseInt(localStorage.getItem("referralCount")) || 0,
+    pendingRewards: parseInt(localStorage.getItem("pendingRewards")) || 0,
+    totalSpins: parseInt(localStorage.getItem("totalSpins")) || 0,
+    monstersDefeated: parseInt(localStorage.getItem("monstersDefeated")) || 0,
+    currentMonsterLevel: parseInt(localStorage.getItem("currentMonsterLevel")) || 1,
+    language: localStorage.getItem("language") || 'ar'
+};
+
+// بيانات المتصدرين
+let leaderboardData = [];
+let countdownEndTime = new Date().getTime() + (14 * 24 * 60 * 60 * 1000); // أسبوعين من الآن
+
+// بيانات الوحوش
+let currentMonster = {
+    level: 1,
+    hp: 100,
+    maxHp: 100,
+    reward: 100,
+    name: "الوحش الأحمر",
+    color: "#ff6b6b",
+    icon: "fa-dragon"
+};
+
+// بيانات الترجمة
+const translations = {
+    ar: {
+        spinAndWin: "🎡 دوّر واربح RF",
+        freeSpins: "الدورات المجانية: 3/3",
+        watchAdForSpin: "شاهد إعلان لدورة إضافية",
+        dailyTasks: "🎯 المهام اليومية",
+        watchVideoAd: "شاهد إعلان فيديو",
+        reward: "المكافأة",
+        watch: "شاهد",
+        inviteFriends: "ادعو أصدقاء",
+        invite: "ادعو",
+        loadingAd: "جاري تشغيل الإعلان...",
+        pleaseWait: "يرجى الانتظار حتى الانتهاء",
+        leaderboard: "🏆 لوحة المتصدرين",
+        prizePool: "جائزة المجموعة",
+        endsIn: "ينتهي خلال",
+        topPlayers: "👑 أفضل 30 لاعب",
+        earnMoreRF: "💰 اربح المزيد من RF",
+        perFriend: "لكل صديق",
+        watchAdForBonus: "شاهد إعلان لمضاعفة المكافأة",
+        withdrawRF: "💳 سحب RF",
+        tonWalletPlaceholder: "عنوان محفظة TON الخاصة بك",
+        withdrawAmountPlaceholder: "المبلغ (الحد الأدنى 0.05 TON)",
+        requestWithdraw: "طلب السحب",
+        minWithdraw: "الحد الأدنى للسحب: 0.05 TON",
+        rfNotice: "ملاحظة: عملة RF غير مدرجة حالياً. قم بتجميعها وشارك في المسابقة وانتظر الإعلان الرسمي. شكراً لكم!",
+        profile: "👤 الملف الشخصي",
+        name: "الاسم",
+        id: "المعرف",
+        totalEarned: "المجموع المكتسب",
+        totalWithdrawn: "المسحوب",
+        currentRank: "المركز الحالي",
+        referralCount: "عدد الدعوات",
+        pendingRewards: "المكافآت المعلقة",
+        home: "الرئيسية",
+        earnings: "ارباح",
+        withdraw: "سحب",
+        myProfile: "ملفي",
+        tonProgress: "فرصة ربح 0.01 TON بعد: 100 دورة",
+        monsterBattle: "👹 معركة الوحوش",
+        attack: "⚔️ هجوم",
+        monsterProgress: "الوحش الحالي: 1/100",
+        copy: "نسخ",
+        referralHint: "شارك رابط الدعوة مع أصدقائك واحصل على 500 RF لكل صديق ينضم!",
+        totalSpins: "إجمالي الدورات:",
+        monstersDefeated: "الوحوش المهزومة:"
+    },
+    en: {
+        spinAndWin: "🎡 Spin & Win RF",
+        freeSpins: "Free Spins: 3/3",
+        watchAdForSpin: "Watch Ad for Extra Spin",
+        dailyTasks: "🎯 Daily Tasks",
+        watchVideoAd: "Watch Video Ad",
+        reward: "Reward",
+        watch: "Watch",
+        inviteFriends: "Invite Friends",
+        invite: "Invite",
+        loadingAd: "Loading Ad...",
+        pleaseWait: "Please wait until finished",
+        leaderboard: "🏆 Leaderboard",
+        prizePool: "Prize Pool",
+        endsIn: "Ends in",
+        topPlayers: "👑 Top 30 Players",
+        earnMoreRF: "💰 Earn More RF",
+        perFriend: "per friend",
+        watchAdForBonus: "Watch Ad for Bonus",
+        withdrawRF: "💳 Withdraw RF",
+        tonWalletPlaceholder: "Your TON Wallet Address",
+        withdrawAmountPlaceholder: "Amount (Minimum 0.05 TON)",
+        requestWithdraw: "Request Withdraw",
+        minWithdraw: "Minimum Withdraw: 0.05 TON",
+        rfNotice: "Note: RF coin is not currently listed. Collect them, participate in the contest and wait for the official announcement. Thank you!",
+        profile: "👤 Profile",
+        name: "Name",
+        id: "ID",
+        totalEarned: "Total Earned",
+        totalWithdrawn: "Total Withdrawn",
+        currentRank: "Current Rank",
+        referralCount: "Referral Count",
+        pendingRewards: "Pending Rewards",
+        home: "Home",
+        earnings: "Earnings",
+        withdraw: "Withdraw",
+        myProfile: "My Profile",
+        tonProgress: "Chance to win 0.01 TON after: 100 spins",
+        monsterBattle: "👹 Monster Battle",
+        attack: "⚔️ Attack",
+        monsterProgress: "Current Monster: 1/100",
+        copy: "Copy",
+        referralHint: "Share your referral link with friends and get 500 RF for each friend who joins!",
+        totalSpins: "Total Spins:",
+        monstersDefeated: "Monsters Defeated:"
+    },
+    ru: {
+        spinAndWin: "🎡 Крути и Выигрывай RF",
+        freeSpins: "Бесплатные спины: 3/3",
+        watchAdForSpin: "Смотри рекламу за доп. спин",
+        dailyTasks: "🎯 Ежедневные задания",
+        watchVideoAd: "Смотри видео-рекламу",
+        reward: "Награда",
+        watch: "Смотреть",
+        inviteFriends: "Пригласи друзей",
+        invite: "Пригласить",
+        loadingAd: "Загрузка рекламы...",
+        pleaseWait: "Пожалуйста, подождите до завершения",
+        leaderboard: "🏆 Таблица лидеров",
+        prizePool: "Призовой фонд",
+        endsIn: "Заканчивается через",
+        topPlayers: "👑 Топ 30 игроков",
+        earnMoreRF: "💰 Заработай больше RF",
+        perFriend: "за друга",
+        watchAdForBonus: "Смотри рекламу за бонус",
+        withdrawRF: "💳 Вывод RF",
+        tonWalletPlaceholder: "Ваш TON кошелек",
+        withdrawAmountPlaceholder: "Сумма (Минимум 0.05 TON)",
+        requestWithdraw: "Запрос на вывод",
+        minWithdraw: "Минимальный вывод: 0.05 TON",
+        rfNotice: "Примечание: Монета RF в настоящее время не листится. Собирайте их, участвуйте в конкурсе и ждите официального объявления. Спасибо!",
+        profile: "👤 Профиль",
+        name: "Имя",
+        id: "ID",
+        totalEarned: "Всего заработано",
+        totalWithdrawn: "Всего выведено",
+        currentRank: "Текущий ранг",
+        referralCount: "Количество приглашений",
+        pendingRewards: "Ожидающие награды",
+        home: "Главная",
+        earnings: "Заработок",
+        withdraw: "Вывод",
+        myProfile: "Мой профиль",
+        tonProgress: "Шанс выиграть 0.01 TON после: 100 спинов",
+        monsterBattle: "👹 Битва с Монстрами",
+        attack: "⚔️ Атака",
+        monsterProgress: "Текущий монстр: 1/100",
+        copy: "Копировать",
+        referralHint: "Поделитесь своей реферальной ссылкой с друзьями и получите 500 RF за каждого друга, который присоединится!",
+        totalSpins: "Всего спинов:",
+        monstersDefeated: "Побежденных монстров:"
+    }
+};
+
+// توليد عجلة 3D
+function generate3DWheel() {
+    const wheel = document.getElementById('wheel3d');
+    const rewards = [
+        { amount: 50, color: '#FF6B6B', icon: '💰' },
+        { amount: 100, color: '#4ECDC4', icon: '💎' },
+        { amount: 200, color: '#45B7D1', icon: '🔥' },
+        { amount: 500, color: '#96CEB4', icon: '🎯' },
+        { amount: 1000, color: '#FFEAA7', icon: '👑' },
+        { amount: 50, color: '#DDA0DD', icon: '⭐' },
+        { amount: 100, color: '#98D8C8', icon: '⚡' },
+        { amount: 0.01, color: '#FFA500', icon: '💎', isTon: true }
+    ];
+
+    wheel.innerHTML = '';
+    rewards.forEach((reward, index) => {
+        const segment = document.createElement('div');
+        segment.className = 'wheel-segment';
+        segment.style.background = `conic-gradient(from ${index * 45}deg at 50% 50%, ${reward.color} 0%, ${reward.color} 45deg, transparent 45deg)`;
+        segment.style.transform = `rotate(${index * 45}deg)`;
+        
+        const content = document.createElement('div');
+        content.style.transform = `rotate(${22.5}deg)`;
+        content.innerHTML = `
+            <div style="text-align: center; color: white; font-weight: bold; font-size: 14px;">
+                <div>${reward.icon}</div>
+                <div>${reward.isTon ? reward.amount + ' TON' : reward.amount}</div>
+            </div>
+        `;
+        
+        segment.appendChild(content);
+        wheel.appendChild(segment);
+    });
+}
+
+// تحديث العداد التنازلي
+function updateCountdown() {
+    const now = new Date().getTime();
+    const timeLeft = countdownEndTime - now;
+
+    if (timeLeft <= 0) {
+        document.getElementById('countdownTimer').innerHTML = '<i class="fas fa-flag-checkered"></i> ' + getTranslation('endsIn') + ': 0 يوم 00:00:00';
+        return;
+    }
+
+    const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+
+    document.getElementById('countdownTimer').innerHTML = 
+        `<i class="fas fa-clock"></i> ${getTranslation('endsIn')}: ${days} يوم ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+}
+
+// توليد بيانات المتصدرين الحقيقية
+function generateLeaderboard() {
+    const leaderboardList = document.getElementById('leaderboardList');
+    leaderboardData = [];
+
+    // جلب بيانات المتصدرين الحقيقية من التخزين المحلي
+    const storedLeaderboard = JSON.parse(localStorage.getItem("leaderboard")) || [];
+    
+    // إذا لم تكن هناك بيانات، ننشئ بيانات أولية
+    if (storedLeaderboard.length === 0) {
+        // إضافة المستخدم الحالي
+        if (userData.userId) {
+            leaderboardData.push({
+                name: document.getElementById('username').textContent,
+                rf: userData.balance,
+                isYou: true,
+                userId: userData.userId
+            });
+        }
+    } else {
+        leaderboardData = storedLeaderboard;
+    }
+
+    // ترتيب حسب RF
+    leaderboardData.sort((a, b) => b.rf - a.rf);
+
+    // عرض المتصدرين
+    leaderboardList.innerHTML = '';
+    leaderboardData.slice(0, 30).forEach((player, index) => {
+        const item = document.createElement('div');
+        item.className = `leaderboard-item ${player.isYou ? 'you' : ''}`;
+        item.innerHTML = `
+            <div class="rank ${index < 3 ? `rank-${index + 1}` : 'rank-other'}">
+                ${index + 1}
+            </div>
+            <div class="player-info">
+                <div class="player-name">${player.name} ${player.isYou ? '(أنت)' : ''}</div>
+                <div class="player-stats">
+                    <span class="player-rf">${player.rf} RF</span>
+                    <span>${Math.floor(player.rf / 100)} نقاط</span>
+                </div>
+            </div>
+        `;
+        leaderboardList.appendChild(item);
+
+        // تحديث مركز المستخدم الحالي
+        if (player.isYou) {
+            document.getElementById('currentRank').textContent = `${getTranslation('currentRank')} ${index + 1}`;
+        }
+    });
+}
+
+// حفظ بيانات المتصدرين
+function saveLeaderboard() {
+    // تحديث بيانات المستخدم الحالي في المتصدرين
+    const userIndex = leaderboardData.findIndex(player => player.userId === userData.userId);
+    
+    if (userIndex !== -1) {
+        leaderboardData[userIndex].rf = userData.balance;
+        leaderboardData[userIndex].name = document.getElementById('username').textContent;
+    } else if (userData.userId) {
+        leaderboardData.push({
+            name: document.getElementById('username').textContent,
+            rf: userData.balance,
+            isYou: true,
+            userId: userData.userId
+        });
+    }
+    
+    localStorage.setItem("leaderboard", JSON.stringify(leaderboardData));
+}
+
+// تهيئة الوحش
+function initMonster() {
+    currentMonster.level = userData.currentMonsterLevel;
+    currentMonster.maxHp = 100 + (currentMonster.level - 1) * 50;
+    currentMonster.hp = currentMonster.maxHp;
+    currentMonster.reward = 100 + (currentMonster.level - 1) * 100;
+    
+    // تحديث واجهة الوحش
+    document.getElementById('monsterLevel').textContent = `${getTranslation('monsterProgress').split(':')[0]} ${currentMonster.level}`;
+    document.getElementById('monsterHpBar').style.width = '100%';
+    document.getElementById('monsterName').textContent = `الوحش ${getMonsterColor(currentMonster.level)}`;
+    document.getElementById('monsterReward').textContent = `${getTranslation('reward')}: ${currentMonster.reward} RF`;
+    document.getElementById('monsterImage').style.background = `linear-gradient(135deg, ${getMonsterColor(currentMonster.level)}, #ff0000)`;
+    document.getElementById('monsterProgress').textContent = `${getTranslation('monsterProgress').split(':')[0]} ${currentMonster.level}/100`;
+    
+    // إضافة تأثير ظهور الوحش
+    document.getElementById('currentMonster').classList.add('monster-spawn');
+    setTimeout(() => {
+        document.getElementById('currentMonster').classList.remove('monster-spawn');
+    }, 500);
+}
+
+// الحصول على لون الوحش حسب المستوى
+function getMonsterColor(level) {
+    const colors = [
+        '#ff6b6b', '#ffa500', '#ffff00', '#00ff00', 
+        '#00ffff', '#0000ff', '#800080', '#ff00ff', 
+        '#ff1493', '#8b0000'
+    ];
+    return colors[Math.min(level - 1, colors.length - 1)];
+}
+
+// هجوم على الوحش
+function attackMonster() {
+    const attackButton = document.getElementById('attackButton');
+    const monsterElement = document.getElementById('currentMonster');
+    
+    attackButton.disabled = true;
+    
+    // تأثير الهجوم
+    monsterElement.classList.add('monster-hit');
+    
+    // خفض نقاط حياة الوحش
+    const damage = 10 + Math.floor(Math.random() * 20);
+    currentMonster.hp = Math.max(0, currentMonster.hp - damage);
+    
+    // تحديث شريط الحياة
+    const hpPercent = (currentMonster.hp / currentMonster.maxHp) * 100;
+    document.getElementById('monsterHpBar').style.width = `${hpPercent}%`;
+    
+    setTimeout(() => {
+        monsterElement.classList.remove('monster-hit');
+        
+        // التحقق إذا هزم الوحش
+        if (currentMonster.hp <= 0) {
+            defeatMonster();
+        }
+        
+        attackButton.disabled = false;
+    }, 300);
+}
+
+// هزيمة الوحش
+function defeatMonster() {
+    const monsterElement = document.getElementById('currentMonster');
+    
+    // تأثير هزيمة الوحش
+    monsterElement.classList.add('monster-defeat');
+    
+    // منح المكافأة
+    userData.balance += currentMonster.reward;
+    userData.totalEarned += currentMonster.reward;
+    userData.monstersDefeated++;
+    
+    showResult(`🎉 هزمت الوحش! ربحت ${currentMonster.reward} RF!`, 'success');
+    
+    setTimeout(() => {
+        // الانتقال إلى المستوى التالي
+        if (userData.currentMonsterLevel < 100) {
+            userData.currentMonsterLevel++;
+            localStorage.setItem("currentMonsterLevel", userData.currentMonsterLevel);
+            localStorage.setItem("monstersDefeated", userData.monstersDefeated);
+            
+            // تهيئة وحش جديد
+            initMonster();
+        } else {
+            // إعادة البدء من المستوى 1 بعد إكمال جميع المستويات
+            userData.currentMonsterLevel = 1;
+            localStorage.setItem("currentMonsterLevel", userData.currentMonsterLevel);
+            initMonster();
+            showResult("🎊 مبروك! أكملت جميع مستويات الوحوش! ابدأ من جديد بربح أكبر!", 'success');
+        }
+        
+        updateUI();
+        generateLeaderboard();
+    }, 1000);
+}
+
+// التهيئة
+function initApp() {
+    // محاكاة شاشة التحميل
+    let progress = 0;
+    const loadingInterval = setInterval(() => {
+        progress += 5;
+        document.getElementById('loadingProgress').style.width = progress + '%';
+        
+        if (progress >= 100) {
+            clearInterval(loadingInterval);
+            document.getElementById('loadingScreen').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('loadingScreen').style.display = 'none';
+                document.getElementById('mainApp').style.display = 'block';
+            }, 500);
+        }
+    }, 100);
+    
+    if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+        let user = tg.initDataUnsafe.user;
+        let name = user.username ? "@" + user.username : user.first_name;
+        document.getElementById("username").textContent = name;
+        document.getElementById("profileName").textContent = name;
+        document.getElementById("profileId").textContent = user.id;
+        userData.userId = user.id;
+        
+        // تحديث رابط الدعوة
+        document.getElementById("referralLinkInput").value = `https://t.me/Wetage_bot?start=${user.id}`;
+    }
+    
+    // تطبيق اللغة المختارة
+    changeLanguage(userData.language);
+    
+    generate3DWheel();
+    createParticles();
+    initMonster();
+    updateUI();
+    generateLeaderboard();
+    setInterval(updateCountdown, 1000);
+}
+
+// تحديث الواجهة
+function updateUI() {
+    document.getElementById("balance").textContent = userData.balance;
+    document.getElementById("spinProgress").textContent = `${getTranslation('freeSpins').split(':')[0]} ${userData.spins}/3`;
+    document.getElementById("tonProgress").textContent = `${getTranslation('tonProgress').split(':')[0]} ${100 - userData.totalSpins} ${getTranslation('tonProgress').split(':')[1]}`;
+    document.getElementById("totalEarned").textContent = userData.totalEarned + " RF";
+    document.getElementById("totalWithdrawn").textContent = userData.totalWithdrawn + " RF";
+    document.getElementById("referralCount").textContent = userData.referralCount;
+    document.getElementById("pendingRewards").textContent = userData.pendingRewards + " RF";
+    document.getElementById("totalSpins").textContent = userData.totalSpins;
+    document.getElementById("monstersDefeated").textContent = userData.monstersDefeated;
+    
+    localStorage.setItem("balance", userData.balance);
+    localStorage.setItem("spins", userData.spins);
+    localStorage.setItem("totalEarned", userData.totalEarned);
+    localStorage.setItem("totalWithdrawn", userData.totalWithdrawn);
+    localStorage.setItem("referralCount", userData.referralCount);
+    localStorage.setItem("pendingRewards", userData.pendingRewards);
+    localStorage.setItem("totalSpins", userData.totalSpins);
+    
+    saveLeaderboard();
+}
+
+// التنقل بين الصفحات
+function showPage(pageId, element) {
+    document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+    
+    document.getElementById(pageId).classList.add('active');
+    element.classList.add('active');
+
+    if (pageId === 'leaderboard') {
+        generateLeaderboard();
+    }
+}
+
+// دوار 3D
+function start3dSpin() {
+    if (userData.spins <= 0) {
+        showResult("❌ " + getTranslation('freeSpins').split(':')[0] + "! " + getTranslation('watchAdForSpin'), 'error');
+        return;
+    }
+
+    const spinButton = document.getElementById("spinButton3d");
+    const wheel = document.getElementById("wheel3d");
+    
+    spinButton.disabled = true;
+    userData.spins--;
+    userData.totalSpins++;
+    
+    // دوران عشوائي
+    const degrees = 1440 + Math.floor(Math.random() * 360);
+    wheel.style.transform = `rotate(${degrees}deg)`;
+    
+    setTimeout(() => {
+        const rewards = [50, 100, 200, 500, 1000, 50, 100, 200];
+        let rewardIndex = Math.floor(Math.random() * rewards.length);
+        let reward = rewards[rewardIndex];
+        let isTon = false;
+        
+        // فرصة ربح 0.01 TON بعد 100 دورة
+        if (userData.totalSpins >= 100 && Math.random() < 0.05) {
+            reward = 0.01;
+            isTon = true;
+        }
+        
+        if (isTon) {
+            showResult(`🎉 فزت بـ ${reward} TON!`, 'success');
+            // هنا يمكنك إضافة منطق إرسال TON إلى محفظة المستخدم
+        } else {
+            userData.balance += reward;
+            userData.totalEarned += reward;
+            
+            showResult(`🎉 فزت بـ ${reward} RF!`, 'success');
+        }
+        
+        updateUI();
+        generateLeaderboard();
+        spinButton.disabled = false;
+    }, 3000);
+}
+
+// مشاهدة إعلان لدورة إضافية
+function watchAdForSpin() {
+    const adContainer = document.getElementById("adContainer");
+    adContainer.classList.add('active');
+    
+    window.showGiga().then(() => {
+        userData.spins = Math.min(userData.spins + 1, 3);
+        userData.balance += 50;
+        userData.totalEarned += 50;
+        
+        showResult("✅ +1 " + getTranslation('freeSpins').split(':')[0] + " و 50 RF مضافة!", 'success');
+        updateUI();
+        generateLeaderboard();
+        adContainer.classList.remove('active');
+    }).catch(() => {
+        showResult("❌ تم إلغاء الإعلان أو فشل", 'error');
+        adContainer.classList.remove('active');
+    });
+}
+
+// مهمة مشاهدة إعلان
+function watchAdTask() {
+    const adContainer = document.getElementById("adContainer");
+    adContainer.classList.add('active');
+    
+    window.showGiga().then(() => {
+        userData.balance += 50;
+        userData.totalEarned += 50;
+        
+        showResult("✅ +50 RF مضافة!", 'success');
+        updateUI();
+        generateLeaderboard();
+        adContainer.classList.remove('active');
+    }).catch(() => {
+        showResult("❌ تم إلغاء الإعلان أو فشل", 'error');
+        adContainer.classList.remove('active');
+    });
+}
+
+// مشاهدة إعلان للمكافأة
+function watchAdForBonus() {
+    const earnAdContainer = document.getElementById("earnAdContainer");
+    earnAdContainer.classList.add('active');
+    
+    window.showGiga().then(() => {
+        const bonus = Math.floor(userData.balance * 0.1); // 10% مكافأة
+        userData.balance += bonus;
+        userData.totalEarned += bonus;
+        
+        showResult(`✅ +${bonus} RF مكافأة مضافة!`, 'success');
+        updateUI();
+        generateLeaderboard();
+        earnAdContainer.classList.remove('active');
+    }).catch(() => {
+        showResult("❌ تم إلغاء الإعلان أو فشل", 'error');
+        earnAdContainer.classList.remove('active');
+    });
+}
+
+// دعوة صديق
+function inviteFriend() {
+    if (userData.userId) {
+        const referralLink = `https://t.me/Wetage_bot?start=${userData.userId}`;
+        
+        if (tg.platform !== "unknown") {
+            tg.shareUrl(
+                referralLink,
+                "انضم إلى هذا التطبيق الرائع واربح عملات RF! 🚀"
+            );
+        } else {
+            // نسخ الرابط إلى الحافظة
+            copyReferralLink();
+        }
+        
+        // إضافة مكافأة الدعوة إلى المكافآت المعلقة
+        userData.pendingRewards += 500;
+        updateUI();
+    } else {
+        showResult("❌ لا يمكن إنشاء رابط دعوة بدون معرف مستخدم", 'error');
+    }
+}
+
+// نسخ رابط الدعوة
+function copyReferralLink() {
+    const referralInput = document.getElementById("referralLinkInput");
+    referralInput.select();
+    referralInput.setSelectionRange(0, 99999);
+    
+    navigator.clipboard.writeText(referralInput.value).then(() => {
+        showResult("✅ تم نسخ رابط الدعوة إلى الحافظة!", 'success');
+    }).catch(() => {
+        // طريقة بديلة للنسخ
+        document.execCommand('copy');
+        showResult("✅ تم نسخ رابط الدعوة إلى الحافظة!", 'success');
+    });
+}
+
+// معالجة السحب
+function processWithdraw() {
+    const address = document.getElementById("walletAddress").value.trim();
+    const amount = parseFloat(document.getElementById("withdrawAmount").value);
+    
+    if (!address) {
+        showResult("❌ يرجى إدخال عنوان المحفظة", 'error');
+        return;
+    }
+    
+    if (isNaN(amount) || amount < 0.05) {
+        showResult("❌ الحد الأدنى للسحب هو 0.05 TON", 'error');
+        return;
+    }
+    
+    // إرسال طلب السحب إلى البوت
+    const BOT_TOKEN = "8091039537:AAGyxg5K1KrMKkfOrPwJfADSaznwxtw3iXE";
+    const CHAT_ID = "7741750541";
+    
+    let user = tg.initDataUnsafe.user;
+    let name = user.username ? "@" + user.username : user.first_name;
+    
+    const message = `💰 طلب سحب:\nالمستخدم: ${name}\nالمعرف: ${user.id}\nالمحفظة: ${address}\nالمبلغ: ${amount} TON\nالرصيد: ${userData.balance} RF`;
+    
+    fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ chat_id: CHAT_ID, text: message })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.ok) {
+            showResult("✅ تم إرسال طلب السحب! سيتم معالجته قريباً.", 'success');
+            
+            document.getElementById("walletAddress").value = "";
+            document.getElementById("withdrawAmount").value = "";
+        } else {
+            showResult("❌ فشل في إرسال الطلب", 'error');
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        showResult("❌ خطأ في إرسال الطلب", 'error');
+    });
+}
+
+// عرض رسالة النتيجة
+function showResult(message, type) {
+    const resultDiv = document.createElement('div');
+    resultDiv.className = `result-message result-${type}`;
+    resultDiv.innerHTML = message;
+    
+    document.querySelector('.container').appendChild(resultDiv);
+    
+    setTimeout(() => {
+        resultDiv.remove();
+    }, 4000);
+}
+
+// إدارة اللغة
+function toggleLanguageDropdown() {
+    document.getElementById('languageDropdown').classList.toggle('active');
+}
+
+function changeLanguage(lang) {
+    userData.language = lang;
+    localStorage.setItem("language", lang);
+    
+    // تحديث النص في الواجهة
+    document.querySelectorAll('[data-i18n]').forEach(element => {
+        const key = element.getAttribute('data-i18n');
+        element.textContent = translations[lang][key];
+    });
+    
+    // تحديث النص في عناصر الplaceholder
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+        const key = element.getAttribute('data-i18n-placeholder');
+        element.placeholder = translations[lang][key];
+    });
+    
+    // تحديث نص اللغة الحالية
+    document.getElementById('currentLanguage').textContent = 
+        lang === 'ar' ? 'العربية' : 
+        lang === 'en' ? 'English' : 
+        'Русский';
+    
+    // إغلاق القائمة المنسدلة
+    document.getElementById('languageDropdown').classList.remove('active');
+    
+    // تحديث الواجهة
+    updateUI();
+}
+
+function getTranslation(key) {
+    return translations[userData.language][key] || key;
+}
+
+// تهيئة التطبيق عند التحميل
+document.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>
